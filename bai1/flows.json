@@ -1,0 +1,413 @@
+[
+  {
+    "id": "b1_tab_flow",
+    "type": "tab",
+    "label": "Bai 1 - Template & Data Streams",
+    "disabled": false,
+    "info": "Cau hinh Template Smart Environment, dinh nghia Data Streams V0-V5 va kiem tra xac thuc Auth Token/Device ID."
+  },
+  {
+    "id": "b1_mqtt_broker",
+    "type": "mqtt-broker",
+    "name": "EMQX Public Broker",
+    "broker": "broker.emqx.io",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthPayload": "",
+    "closeTopic": "",
+    "closePayload": "",
+    "willTopic": "",
+    "willQos": "0",
+    "willPayload": ""
+  },
+  {
+    "id": "b1_ui_base",
+    "type": "ui_base",
+    "theme": {
+      "name": "theme-dark",
+      "lightTheme": {
+        "default": "#0094CE",
+        "baseColor": "#0094CE",
+        "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif"
+      },
+      "darkTheme": {
+        "default": "#097479",
+        "baseColor": "#1d8cf8",
+        "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif"
+      },
+      "customTheme": {
+        "name": "Smart Env",
+        "default": "#4B7930",
+        "baseColor": "#1d8cf8",
+        "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif"
+      },
+      "themeState": {
+        "base-color": {
+          "default": "#097479",
+          "value": "#1d8cf8",
+          "edited": true
+        },
+        "page-titlebar-backgroundColor": {
+          "value": "#1e293b",
+          "edited": true
+        },
+        "page-backgroundColor": {
+          "value": "#0f172a",
+          "edited": true
+        },
+        "page-sidebar-backgroundColor": {
+          "value": "#1e293b",
+          "edited": true
+        },
+        "group-textColor": {
+          "value": "#38bdf8",
+          "edited": true
+        },
+        "group-borderColor": {
+          "value": "#334155",
+          "edited": true
+        },
+        "group-backgroundColor": {
+          "value": "#1e293b",
+          "edited": true
+        },
+        "widget-textColor": {
+          "value": "#f8fafc",
+          "edited": true
+        },
+        "widget-backgroundColor": {
+          "value": "#1d8cf8",
+          "edited": true
+        },
+        "widget-borderColor": {
+          "value": "#334155",
+          "edited": true
+        },
+        "base-font": {
+          "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif"
+        }
+      },
+      "angularTheme": {
+        "primary": "indigo",
+        "accents": "blue",
+        "warn": "red",
+        "background": "grey",
+        "palette": "dark"
+      }
+    },
+    "site": {
+      "name": "Lab 7 - Bài 1: Template Smart Environment",
+      "hideToolbar": "false",
+      "allowSwipe": "false",
+      "lockMenu": "false",
+      "allowTempTheme": "true",
+      "dateFormat": "DD/MM/YYYY",
+      "sizes": {
+        "sx": 48,
+        "sy": 48,
+        "gx": 10,
+        "gy": 10,
+        "cx": 10,
+        "cy": 10,
+        "px": 10,
+        "py": 10
+      }
+    }
+  },
+  {
+    "id": "b1_ui_tab",
+    "type": "ui_tab",
+    "name": "Bài 1 - Template Thiết Bị",
+    "icon": "fa-microchip",
+    "order": 1,
+    "disabled": false,
+    "hidden": false
+  },
+  {
+    "id": "b1_grp_info",
+    "type": "ui_group",
+    "name": "1. Thông tin Template & Xác thực",
+    "tab": "b1_ui_tab",
+    "order": 1,
+    "disp": true,
+    "width": "6",
+    "collapse": false
+  },
+  {
+    "id": "b1_grp_streams",
+    "type": "ui_group",
+    "name": "2. Luồng dữ liệu (Data Streams / Virtual Pins)",
+    "tab": "b1_ui_tab",
+    "order": 2,
+    "disp": true,
+    "width": "6",
+    "collapse": false
+  },
+  {
+    "id": "b1_mqtt_in",
+    "type": "mqtt in",
+    "z": "b1_tab_flow",
+    "name": "MQTT Telemetry (Wokwi ESP32)",
+    "topic": "iot_lab7/smart_env/esp32_01/telemetry",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "b1_mqtt_broker",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 180,
+    "y": 140,
+    "wires": [
+      [
+        "b1_fn_validate"
+      ]
+    ]
+  },
+  {
+    "id": "b1_http_in",
+    "type": "http in",
+    "z": "b1_tab_flow",
+    "name": "HTTP Telemetry (Test)",
+    "url": "/api/telemetry",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 150,
+    "y": 220,
+    "wires": [
+      [
+        "b1_fn_validate",
+        "b1_http_res"
+      ]
+    ]
+  },
+  {
+    "id": "b1_http_res",
+    "type": "http response",
+    "z": "b1_tab_flow",
+    "name": "HTTP 200 OK",
+    "statusCode": "200",
+    "headers": {},
+    "x": 380,
+    "y": 260,
+    "wires": []
+  },
+  {
+    "id": "b1_inj_sim",
+    "type": "inject",
+    "z": "b1_tab_flow",
+    "name": "Giả lập gói tin hợp lệ",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1",
+    "topic": "",
+    "payload": "{\"template\":\"Smart Environment\",\"device_id\":\"esp32_01\",\"auth_token\":\"LAB7_SMART_ENV_TOKEN_2026\",\"v0\":28.5,\"v1\":64.0,\"v3\":1,\"v5\":\"Online\"}",
+    "payloadType": "json",
+    "x": 160,
+    "y": 320,
+    "wires": [
+      [
+        "b1_fn_validate"
+      ]
+    ]
+  },
+  {
+    "id": "b1_btn_sim",
+    "type": "ui_button",
+    "z": "b1_tab_flow",
+    "name": "Test gửi gói tin mẫu",
+    "group": "b1_grp_info",
+    "order": 2,
+    "width": 6,
+    "height": 1,
+    "passthru": false,
+    "label": "Giả lập gói tin từ ESP32 (Kiểm tra Auth Token)",
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "#0284c7",
+    "icon": "fa-paper-plane",
+    "payload": "",
+    "payloadType": "str",
+    "topic": "sim",
+    "x": 160,
+    "y": 380,
+    "wires": [
+      [
+        "b1_fn_sim_gen"
+      ]
+    ]
+  },
+  {
+    "id": "b1_fn_sim_gen",
+    "type": "function",
+    "z": "b1_tab_flow",
+    "name": "Tạo dữ liệu giả lập",
+    "func": "msg.payload = {\n    template: 'Smart Environment',\n    device_id: 'esp32_01',\n    auth_token: 'LAB7_SMART_ENV_TOKEN_2026',\n    v0: +(25 + Math.random() * 8).toFixed(1),\n    v1: +(55 + Math.random() * 20).toFixed(1),\n    v3: Math.random() > 0.5 ? 1 : 0,\n    v5: 'Online (Simulated)'\n};\nreturn msg;",
+    "outputs": 1,
+    "x": 380,
+    "y": 380,
+    "wires": [
+      [
+        "b1_fn_validate"
+      ]
+    ]
+  },
+  {
+    "id": "b1_fn_validate",
+    "type": "function",
+    "z": "b1_tab_flow",
+    "name": "Xác thực Auth Token & tách Data Streams",
+    "func": "const VALID_DEVICE = 'esp32_01';\nconst VALID_TOKEN = 'LAB7_SMART_ENV_TOKEN_2026';\nconst data = typeof msg.payload === 'string' ? JSON.parse(msg.payload) : msg.payload;\n\nif (!data || data.device_id !== VALID_DEVICE || data.auth_token !== VALID_TOKEN) {\n    return [\n        { payload: '❌ TỪ CHỐI: Sai Device ID hoặc Auth Token!' },\n        null, null, null, null\n    ];\n}\n\nconst now = new Date().toLocaleTimeString('vi-VN');\nreturn [\n    { payload: '✅ ĐÃ XÁC THỰC (' + data.device_id + ') lúc ' + now },\n    { payload: data.v0 + ' °C' },\n    { payload: data.v1 + ' %' },\n    { payload: data.v3 ? 'BẬT (ON)' : 'TẮT (OFF)' },\n    { payload: data.v5 || 'Online' }\n];",
+    "outputs": 5,
+    "noerr": 0,
+    "x": 520,
+    "y": 180,
+    "wires": [
+      [
+        "b1_ui_auth",
+        "b1_dbg"
+      ],
+      [
+        "b1_ui_v0"
+      ],
+      [
+        "b1_ui_v1"
+      ],
+      [
+        "b1_ui_v3"
+      ],
+      [
+        "b1_ui_v5"
+      ]
+    ]
+  },
+  {
+    "id": "b1_ui_tpl_card",
+    "type": "ui_template",
+    "z": "b1_tab_flow",
+    "group": "b1_grp_info",
+    "name": "Bảng thông tin Template",
+    "order": 1,
+    "width": 6,
+    "height": 5,
+    "format": "<div style='font-size:14px; line-height:1.8;'>\n  <div><b>Template:</b> <span style='color:#38bdf8'>Smart Environment</span></div>\n  <div><b>Template ID:</b> <code>TMPL_SMART_ENV_01</code></div>\n  <div><b>Device ID:</b> <code>esp32_01</code></div>\n  <div><b>Auth Token:</b> <code style='color:#facc15'>LAB7_SMART_ENV_TOKEN_2026</code></div>\n  <div><b>MQTT Broker:</b> <code>broker.emqx.io:1883</code></div>\n  <div><b>Base Topic:</b> <code>iot_lab7/smart_env/esp32_01</code></div>\n</div>",
+    "storeOutMessages": true,
+    "fwdInMessages": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "x": 820,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "b1_ui_auth",
+    "type": "ui_text",
+    "z": "b1_tab_flow",
+    "group": "b1_grp_info",
+    "order": 3,
+    "width": 6,
+    "height": 1,
+    "name": "Trạng thái xác thực",
+    "label": "Xác thực thiết bị",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "x": 820,
+    "y": 140,
+    "wires": []
+  },
+  {
+    "id": "b1_ui_v0",
+    "type": "ui_text",
+    "z": "b1_tab_flow",
+    "group": "b1_grp_streams",
+    "order": 1,
+    "width": 6,
+    "height": 1,
+    "name": "V0 - Nhiệt độ",
+    "label": "V0 | Nhiệt độ (Double, °C)",
+    "format": "<b style='color:#f97316'>{{msg.payload}}</b>",
+    "layout": "row-spread",
+    "x": 810,
+    "y": 200,
+    "wires": []
+  },
+  {
+    "id": "b1_ui_v1",
+    "type": "ui_text",
+    "z": "b1_tab_flow",
+    "group": "b1_grp_streams",
+    "order": 2,
+    "width": 6,
+    "height": 1,
+    "name": "V1 - Độ ẩm",
+    "label": "V1 | Độ ẩm (Double, %)",
+    "format": "<b style='color:#38bdf8'>{{msg.payload}}</b>",
+    "layout": "row-spread",
+    "x": 800,
+    "y": 240,
+    "wires": []
+  },
+  {
+    "id": "b1_ui_v3",
+    "type": "ui_text",
+    "z": "b1_tab_flow",
+    "group": "b1_grp_streams",
+    "order": 3,
+    "width": 6,
+    "height": 1,
+    "name": "V3 - Trạng thái đèn",
+    "label": "V3 | Trạng thái đèn (Integer)",
+    "format": "<b style='color:#4ade80'>{{msg.payload}}</b>",
+    "layout": "row-spread",
+    "x": 820,
+    "y": 280,
+    "wires": []
+  },
+  {
+    "id": "b1_ui_v5",
+    "type": "ui_text",
+    "z": "b1_tab_flow",
+    "group": "b1_grp_streams",
+    "order": 4,
+    "width": 6,
+    "height": 1,
+    "name": "V5 - Kết nối",
+    "label": "V5 | Trạng thái kết nối (String)",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "x": 800,
+    "y": 320,
+    "wires": []
+  },
+  {
+    "id": "b1_dbg",
+    "type": "debug",
+    "z": "b1_tab_flow",
+    "name": "Log xác thực",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 800,
+    "y": 380,
+    "wires": []
+  }
+]

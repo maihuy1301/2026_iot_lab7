@@ -1,0 +1,27 @@
+# Node.js / npm
+node_modules/
+npm-debug.log*
+
+# Node-RED auto-generated runtime & cache files
+.config.*.json
+.config.*.json.backup
+.flows.json.backup
+flows_cred.json
+lib/
+context/
+
+# PlatformIO / Wokwi build artifacts
+**/.pio/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*.docx
+*.log

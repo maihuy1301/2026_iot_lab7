@@ -1,0 +1,78 @@
+{
+  "template_name": "Smart Environment",
+  "template_id": "TMPL_SMART_ENV_01",
+  "description": "Template thiết bị giám sát môi trường thông minh - Lab 7 IoT (Node-RED + Wokwi ESP32)",
+  "device": {
+    "device_id": "esp32_01",
+    "device_name": "ESP32 Smart Env Node 01",
+    "auth_token": "LAB7_SMART_ENV_TOKEN_2026",
+    "hardware": "ESP32 DevKit v4 (Wokwi)"
+  },
+  "mqtt": {
+    "broker": "broker.emqx.io",
+    "port": 1883,
+    "base_topic": "iot_lab7/smart_env/esp32_01"
+  },
+  "datastreams": [
+    {
+      "virtual_pin": "V0",
+      "name": "Nhiệt độ (Temperature)",
+      "topic": "iot_lab7/smart_env/esp32_01/v0",
+      "data_type": "Double",
+      "unit": "°C",
+      "min": 0,
+      "max": 50,
+      "direction": "device_to_cloud"
+    },
+    {
+      "virtual_pin": "V1",
+      "name": "Độ ẩm (Humidity)",
+      "topic": "iot_lab7/smart_env/esp32_01/v1",
+      "data_type": "Double",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "direction": "device_to_cloud"
+    },
+    {
+      "virtual_pin": "V2",
+      "name": "Ánh sáng (Light)",
+      "topic": "iot_lab7/smart_env/esp32_01/v2",
+      "data_type": "Integer",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "direction": "device_to_cloud"
+    },
+    {
+      "virtual_pin": "V3",
+      "name": "Công tắc đèn LED 1 (Switch)",
+      "topic_set": "iot_lab7/smart_env/esp32_01/v3/set",
+      "topic_state": "iot_lab7/smart_env/esp32_01/v3/state",
+      "data_type": "Integer",
+      "unit": "ON/OFF",
+      "min": 0,
+      "max": 1,
+      "direction": "bidirectional"
+    },
+    {
+      "virtual_pin": "V4",
+      "name": "Độ sáng LED 2 PWM (Slider)",
+      "topic_set": "iot_lab7/smart_env/esp32_01/v4/set",
+      "topic_state": "iot_lab7/smart_env/esp32_01/v4/state",
+      "data_type": "Integer",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "direction": "bidirectional"
+    },
+    {
+      "virtual_pin": "V5",
+      "name": "Trạng thái kết nối (Connection Status)",
+      "topic": "iot_lab7/smart_env/esp32_01/v5",
+      "data_type": "String",
+      "unit": "text",
+      "direction": "device_to_cloud"
+    }
+  ]
+}
